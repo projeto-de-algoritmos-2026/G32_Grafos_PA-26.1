@@ -1,2 +1,27 @@
-# G32_Grafos_PA-26.1
-Código elaborado com Grafos
+# Labirinto com BFS
+
+Número da Lista: X<br>
+Conteúdo da Disciplina: XXXXXXXXXX<br>
+
+## Alunos
+|Matrícula | Aluno |
+| -- | -- |
+| 21/061565  |  Daniel Ferreira Nunes |
+| 21/1061707  |  Felipe de Sousa Coelho |
+
+## Sobre 
+Descreva os objetivos do seu projeto e como ele funciona. 
+
+## Screenshots
+Adicione 3 ou mais screenshots do projeto em funcionamento.
+
+## Instalação 
+Linguagem: xxxxxx<br>
+Framework: (caso exista)<br>
+Descreva os pré-requisitos para rodar o seu projeto e os comandos necessários.
+
+## Uso 
+Explique como usar seu projeto caso haja algum passo a passo após o comando de execução.
+
+## Outros 
+Quaisquer outras informações sobre seu projeto podem ser descritas abaixo.
