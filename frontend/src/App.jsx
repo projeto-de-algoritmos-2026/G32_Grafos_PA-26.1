@@ -21,7 +21,7 @@ function createEmptyStates(size) {
 }
 
 function App() {
-  const [mazeSize, setMazeSize] = useState(15)
+  const mazeSize = 25
   const [speed, setSpeed] = useState(50)
   const [maze, setMaze] = useState(null)
   const [cellStates, setCellStates] = useState([])
@@ -108,8 +108,6 @@ function App() {
         </div>
         <aside className="app__sidebar">
           <Controls
-            mazeSize={mazeSize}
-            onMazeSizeChange={setMazeSize}
             speed={speed}
             onSpeedChange={setSpeed}
             onGenerate={handleGenerate}

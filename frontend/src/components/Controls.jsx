@@ -1,8 +1,6 @@
 import './Controls.css'
 
 function Controls({
-  mazeSize,
-  onMazeSizeChange,
   speed,
   onSpeedChange,
   onGenerate,
@@ -11,32 +9,11 @@ function Controls({
   isRunning,
   hasMaze,
 }) {
-  const sizes = [
-    { label: '10×10', value: 10 },
-    { label: '15×15', value: 15 },
-    { label: '20×20', value: 20 },
-    { label: '25×25', value: 25 },
-  ]
 
   return (
     <div className="controls">
       <h2 className="controls__title">Controles</h2>
 
-      <div className="controls__group">
-        <label className="controls__label">Tamanho do Labirinto</label>
-        <div className="controls__sizes">
-          {sizes.map((s) => (
-            <button
-              key={s.value}
-              className={`controls__size-btn ${mazeSize === s.value ? 'controls__size-btn--active' : ''}`}
-              onClick={() => onMazeSizeChange(s.value)}
-              disabled={isRunning}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </div>
 
       <div className="controls__group">
         <label className="controls__label">

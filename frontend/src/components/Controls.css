@@ -41,34 +41,7 @@
   font-size: 14px;
 }
 
-.controls__sizes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
 
-.controls__size-btn {
-  padding: 8px 12px;
-  border: 1px solid var(--panel-border);
-  border-radius: 8px;
-  background: var(--btn-secondary-bg);
-  color: var(--text-muted);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.controls__size-btn:hover:not(:disabled) {
-  border-color: #4a7c9e;
-  color: var(--text-bright);
-  background: #d8d8d8;
-}
-
-.controls__size-btn--active {
-  border-color: #4a7c9e;
-  background: #4a7c9e;
-  color: #ffffff;
-}
 
 .controls__slider {
   -webkit-appearance: none;
@@ -156,9 +129,6 @@
     padding: 20px 16px;
   }
 
-  .controls__sizes {
-    grid-template-columns: repeat(4, 1fr);
-  }
 
   .controls__actions {
     flex-direction: row;
