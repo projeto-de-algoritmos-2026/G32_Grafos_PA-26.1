@@ -26,6 +26,7 @@ function App() {
   const [maze, setMaze] = useState(null)
   const [cellStates, setCellStates] = useState([])
   const [isRunning, setIsRunning] = useState(false)
+  const [solved, setSolved] = useState(false)
 
   /* ── Generate (mock — will connect to backend later) ── */
   const handleGenerate = useCallback(() => {
@@ -51,6 +52,7 @@ function App() {
 
     setMaze(newMaze)
     setCellStates(states)
+    setSolved(false)
   }, [mazeSize])
 
   /* ── Solve (stub — will call backend BFS later) ── */
@@ -77,7 +79,10 @@ function App() {
         }
       }
     }
-    setTimeout(() => setIsRunning(false), delay * speed + 100)
+    setTimeout(() => {
+      setIsRunning(false)
+      setSolved(true)
+    }, delay * speed + 100)
   }, [maze, cellStates, mazeSize, speed])
 
   /* ── Reset ── */
@@ -87,6 +92,7 @@ function App() {
     states[0][0] = 'start'
     states[mazeSize - 1][mazeSize - 1] = 'end'
     setCellStates(states)
+    setSolved(false)
   }, [maze, mazeSize])
 
   return (
@@ -105,6 +111,11 @@ function App() {
       <main className="app__main">
         <div className="app__grid-area">
           <MazeGrid maze={maze} cellStates={cellStates} />
+          {solved && (
+            <div className="congrats">
+              Labirinto resolvido!
+            </div>
+          )}
         </div>
         <aside className="app__sidebar">
           <Controls
