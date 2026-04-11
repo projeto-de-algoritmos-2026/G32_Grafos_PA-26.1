@@ -1,120 +1,149 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { useState, useCallback } from 'react'
+import MazeGrid from './components/MazeGrid'
+import Controls from './components/Controls'
 import './App.css'
 
+/* ── helper: create a mock maze with all walls ── */
+function createEmptyMaze(size) {
+  return Array.from({ length: size }, (_, r) =>
+    Array.from({ length: size }, (_, c) => ({
+      row: r,
+      col: c,
+      walls: { top: true, right: true, bottom: true, left: true },
+    }))
+  )
+}
+
+function createEmptyStates(size) {
+  return Array.from({ length: size }, () =>
+    Array.from({ length: size }, () => 'empty')
+  )
+}
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [mazeSize, setMazeSize] = useState(15)
+  const [speed, setSpeed] = useState(50)
+  const [maze, setMaze] = useState(null)
+  const [cellStates, setCellStates] = useState([])
+  const [isRunning, setIsRunning] = useState(false)
+
+  /* ── Generate (mock — will connect to backend later) ── */
+  const handleGenerate = useCallback(() => {
+    const newMaze = createEmptyMaze(mazeSize)
+
+    /* demo: simple carve to show the grid works */
+    for (let r = 0; r < mazeSize; r++) {
+      for (let c = 0; c < mazeSize; c++) {
+        if (c < mazeSize - 1 && Math.random() > 0.35) {
+          newMaze[r][c].walls.right = false
+          newMaze[r][c + 1].walls.left = false
+        }
+        if (r < mazeSize - 1 && Math.random() > 0.35) {
+          newMaze[r][c].walls.bottom = false
+          newMaze[r + 1][c].walls.top = false
+        }
+      }
+    }
+
+    const states = createEmptyStates(mazeSize)
+    states[0][0] = 'start'
+    states[mazeSize - 1][mazeSize - 1] = 'end'
+
+    setMaze(newMaze)
+    setCellStates(states)
+  }, [mazeSize])
+
+  /* ── Solve (stub — will call backend BFS later) ── */
+  const handleSolve = useCallback(() => {
+    if (!maze) return
+    setIsRunning(true)
+
+    /* For now just mark some random cells as visited as a demo */
+    const states = cellStates.map((row) => [...row])
+    let delay = 0
+    for (let r = 0; r < mazeSize; r++) {
+      for (let c = 0; c < mazeSize; c++) {
+        if (states[r][c] !== 'start' && states[r][c] !== 'end') {
+          delay++
+          setTimeout(() => {
+            setCellStates((prev) => {
+              const next = prev.map((row) => [...row])
+              if (next[r][c] !== 'start' && next[r][c] !== 'end') {
+                next[r][c] = 'visited'
+              }
+              return next
+            })
+          }, delay * speed)
+        }
+      }
+    }
+    setTimeout(() => setIsRunning(false), delay * speed + 100)
+  }, [maze, cellStates, mazeSize, speed])
+
+  /* ── Reset ── */
+  const handleReset = useCallback(() => {
+    if (!maze) return
+    const states = createEmptyStates(mazeSize)
+    states[0][0] = 'start'
+    states[mazeSize - 1][mazeSize - 1] = 'end'
+    setCellStates(states)
+  }, [maze, mazeSize])
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app">
+      {/* Header */}
+      <header className="app__header">
+        <h1 className="app__title">
+          Labirinto BFS
+        </h1>
+        <p className="app__subtitle">
+          Visualização de busca em largura em labirintos
+        </p>
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      {/* Main content */}
+      <main className="app__main">
+        <div className="app__grid-area">
+          <MazeGrid maze={maze} cellStates={cellStates} />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <aside className="app__sidebar">
+          <Controls
+            mazeSize={mazeSize}
+            onMazeSizeChange={setMazeSize}
+            speed={speed}
+            onSpeedChange={setSpeed}
+            onGenerate={handleGenerate}
+            onSolve={handleSolve}
+            onReset={handleReset}
+            isRunning={isRunning}
+            hasMaze={!!maze}
+          />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+          {/* Legend */}
+          <div className="legend">
+            <h3 className="legend__title">Legenda</h3>
+            <div className="legend__items">
+              <div className="legend__item">
+                <span className="legend__swatch legend__swatch--start" />
+                Início
+              </div>
+              <div className="legend__item">
+                <span className="legend__swatch legend__swatch--end" />
+                Fim
+              </div>
+              <div className="legend__item">
+                <span className="legend__swatch legend__swatch--visited" />
+                Visitado
+              </div>
+              <div className="legend__item">
+                <span className="legend__swatch legend__swatch--path" />
+                Caminho
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
   )
 }
 

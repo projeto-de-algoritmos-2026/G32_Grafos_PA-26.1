@@ -1,0 +1,33 @@
+.maze-cell {
+  box-sizing: border-box;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Walls */
+.wall-top    { border-top:    2px solid var(--wall-color); }
+.wall-right  { border-right:  2px solid var(--wall-color); }
+.wall-bottom { border-bottom: 2px solid var(--wall-color); }
+.wall-left   { border-left:   2px solid var(--wall-color); }
+
+/* Cell states */
+.maze-cell--empty {
+  background: var(--cell-empty);
+}
+
+.maze-cell--start {
+  background: var(--cell-start);
+}
+
+.maze-cell--end {
+  background: var(--cell-end);
+}
+
+.maze-cell--visited {
+  background: var(--cell-visited);
+}
+
+.maze-cell--path {
+  background: var(--cell-path);
+}

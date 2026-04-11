@@ -1,0 +1,36 @@
+.maze-grid-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.maze-grid {
+  display: grid;
+  background: var(--grid-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #d0d0d0;
+}
+
+.maze-grid-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  color: var(--text-muted);
+  gap: 16px;
+}
+
+.maze-grid-empty__icon {
+  font-size: 64px;
+  opacity: 0.3;
+}
+
+.maze-grid-empty p {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
