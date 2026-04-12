@@ -1,19 +1,60 @@
-import './Controls.css'
+import "./Controls.css";
 
 function Controls({
+  mazeSize,
+  onMazeSizeChange,
+  algorithm,
+  onAlgorithmChange,
   speed,
   onSpeedChange,
   onGenerate,
   onSolve,
+  onCancelSolve,
   onReset,
   isRunning,
   hasMaze,
 }) {
-
   return (
     <div className="controls">
       <h2 className="controls__title">Controles</h2>
 
+      <div className="controls__group">
+        <label className="controls__label">Tamanho do Labirinto</label>
+        <div className="controls__size-buttons">
+          {[25, 50, 75, 100].map((size) => (
+            <button
+              key={size}
+              type="button"
+              className={`controls__size-btn ${mazeSize === size ? "controls__size-btn--active" : ""}`}
+              onClick={() => onMazeSizeChange(size)}
+              disabled={isRunning}
+            >
+              {size}x{size}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="controls__group">
+        <label className="controls__label">Algoritmo</label>
+        <div className="controls__algorithm-buttons">
+          {[
+            { value: "dfs", label: "DFS" },
+            { value: "bfs", label: "BFS" },
+            { value: "astar", label: "A*" },
+          ].map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              className={`controls__algorithm-btn ${algorithm === item.value ? "controls__algorithm-btn--active" : ""}`}
+              onClick={() => onAlgorithmChange(item.value)}
+              disabled={isRunning}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="controls__group">
         <label className="controls__label">
@@ -23,9 +64,9 @@ function Controls({
         <input
           type="range"
           className="controls__slider"
-          min="10"
-          max="200"
-          step="10"
+          min="1"
+          max="120"
+          step="1"
           value={speed}
           onChange={(e) => onSpeedChange(Number(e.target.value))}
           disabled={isRunning}
@@ -45,11 +86,11 @@ function Controls({
           Gerar Labirinto
         </button>
         <button
-          className="controls__btn controls__btn--solve"
-          onClick={onSolve}
-          disabled={isRunning || !hasMaze}
+          className={`controls__btn ${isRunning ? "controls__btn--cancel" : "controls__btn--solve"}`}
+          onClick={isRunning ? onCancelSolve : onSolve}
+          disabled={!isRunning && !hasMaze}
         >
-          Resolver com BFS
+          {isRunning ? "Cancelar Busca" : "Buscar Saída"}
         </button>
         <button
           className="controls__btn controls__btn--reset"
@@ -60,7 +101,7 @@ function Controls({
         </button>
       </div>
     </div>
-  )
+  );
 }
 
-export default Controls
+export default Controls;

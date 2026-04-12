@@ -50,8 +50,16 @@
   gap: 16px;
 }
 
+.maze-stage {
+  position: relative;
+}
+
 .congrats {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(16, 185, 129, 0.1));
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.15),
+    rgba(16, 185, 129, 0.1)
+  );
   border: 1px solid rgba(34, 197, 94, 0.4);
   border-radius: 12px;
   padding: 14px 32px;
@@ -63,9 +71,42 @@
   animation: slideUp 0.4s ease-out;
 }
 
+.solve-error {
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.15),
+    rgba(220, 38, 38, 0.1)
+  );
+  border: 1px solid rgba(239, 68, 68, 0.63);
+  border-radius: 12px;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f34848;
+  letter-spacing: 0.3px;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.12);
+  animation: slideUp 0.4s ease-out;
+}
+
+.solve-error--overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+  white-space: nowrap;
+}
+
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .app__sidebar {
@@ -114,10 +155,21 @@
   flex-shrink: 0;
 }
 
-.legend__swatch--start   { background: var(--cell-start); box-shadow: 0 0 6px var(--cell-start-glow); }
-.legend__swatch--end     { background: var(--cell-end); box-shadow: 0 0 6px var(--cell-end-glow); }
-.legend__swatch--visited { background: var(--cell-visited); }
-.legend__swatch--path    { background: var(--cell-path); box-shadow: 0 0 6px var(--cell-path-glow); }
+.legend__swatch--start {
+  background: var(--cell-start);
+  box-shadow: 0 0 6px var(--cell-start-glow);
+}
+.legend__swatch--end {
+  background: var(--cell-end);
+  box-shadow: 0 0 6px var(--cell-end-glow);
+}
+.legend__swatch--visited {
+  background: var(--cell-visited);
+}
+.legend__swatch--path {
+  background: var(--cell-path);
+  box-shadow: 0 0 6px var(--cell-path-glow);
+}
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
