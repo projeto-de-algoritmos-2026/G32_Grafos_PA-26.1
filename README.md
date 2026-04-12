@@ -30,22 +30,23 @@ Além da busca, a interface também oferece:
 
 ## Screenshots
 
-# imagem 1 antes de criar o labirinto:
+# Imagem 1 antes de criar o labirinto:
 
 ![alt text](./images/image.png)
 
-# imagem 2 depois de criar o labirinto:
+# Imagem 2 depois de criar o labirinto:
 
 ![alt text](./images/image-1.png)
 
-# imagem 3 depois de resolver o labirinto:
+# Imagem 3 depois de resolver o labirinto:
 
 ![alt text](./images/image-2.png)
 
 ## Instalação
 
-linguagens: javascript, html, css
-framework: react
+Linguagens: Javascript, HTML, CSS  
+
+Framework: React
 
 ```bash
 cd frontend
