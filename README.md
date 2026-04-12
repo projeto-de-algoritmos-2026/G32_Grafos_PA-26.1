@@ -1,6 +1,6 @@
 # Labirinto com DFS, BFS e A\*
 
-Número da Lista: X<br>
+Número da Lista: 32<br>
 Conteúdo da Disciplina: Grafos<br>
 
 ## Alunos
