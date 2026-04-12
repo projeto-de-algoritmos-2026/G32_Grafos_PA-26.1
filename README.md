@@ -1,7 +1,7 @@
-# Labirinto com BFS
+# Labirinto com DFS, BFS e A\*
 
 Número da Lista: X<br>
-Conteúdo da Disciplina: Grago<br>
+Conteúdo da Disciplina: Grafos<br>
 
 ## Alunos
 
@@ -12,7 +12,21 @@ Conteúdo da Disciplina: Grago<br>
 
 ## Sobre
 
-É um projeto que visa resolver labirintos utilizando o algoritmo de busca em largura (BFS).
+Projeto de visualização de algoritmos de busca em grafos para resolução de labirintos.
+
+Atualmente o sistema permite resolver o labirinto com:
+
+- DFS
+- BFS
+- A\*
+
+Além da busca, a interface também oferece:
+
+- Seleção de tamanho do labirinto: 25x25, 50x50, 75x75 e 100x100
+- Velocidade de animação ajustável de 1ms a 120ms (padrão 10ms)
+- Cancelamento da busca durante a execução
+- Exibição de tempo total de resolução ao final
+- Aviso visual quando não existe caminho até a saída
 
 ## Screenshots
 
@@ -34,6 +48,7 @@ linguagens: javascript, html, css
 framework: react
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
@@ -42,6 +57,11 @@ Acesse `http://localhost:5173` no navegador.
 
 ## Uso
 
-1. Clique em **Gerar Labirinto** para criar um novo labirinto 25x25.
-2. Clique em **Resolver com BFS** para visualizar o algoritmo sendo executado.
-3. Clique em **Resetar** para limpar a resolução sem gerar um novo labirinto.
+1. Escolha o tamanho do labirinto (o padrão é 50x50).
+2. Escolha o algoritmo: DFS, BFS ou A\*.
+3. Ajuste a velocidade da animação, se desejar.
+4. Clique em **Gerar Labirinto**.
+5. Clique em **Buscar Saída** para iniciar a resolução.
+6. Durante a execução, use **Cancelar Busca** para interromper.
+7. Ao terminar, veja o caminho encontrado e o tempo total de resolução.
+8. Clique em **Resetar** para limpar a visualização atual.
