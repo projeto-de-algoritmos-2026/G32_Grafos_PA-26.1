@@ -3,6 +3,9 @@
 Número da Lista: 32<br>
 Conteúdo da Disciplina: Grafos<br>
 
+## Video de apresentacao
+https://www.youtube.com/watch?v=MZv-YvtVsEA
+
 ## Alunos
 
 | Matrícula  | Aluno                  |
